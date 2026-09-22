@@ -1,0 +1,53 @@
+export type ResolvedTheme = 'light' | 'dark';
+export type ThemePreference = 'system' | ResolvedTheme;
+
+export const themeColors = {
+  light: {
+    background: '#F6F8FC',
+    surface: '#FFFFFF',
+    surfaceElevated: '#FFFFFF',
+    surfaceGlass: 'rgba(255,255,255,0.72)',
+    textPrimary: '#172033',
+    textSecondary: '#58657A',
+    textMuted: '#8B96A8',
+    border: 'rgba(23,32,51,0.08)',
+    borderStrong: 'rgba(23,32,51,0.14)',
+    accent: '#5B7CFA',
+    accentSecondary: '#8B5CF6',
+    cyan: '#35CFF5',
+    green: '#65D98A',
+    lime: '#A8E85F',
+    pink: '#FF6FAE',
+    orange: '#FF9F43',
+    success: '#31B96B',
+    warning: '#F5A524',
+    danger: '#F05252',
+    info: '#3B82F6',
+    onAccent: '#FFFFFF',
+  },
+  dark: {
+    background: '#0D1220',
+    surface: '#151C2E',
+    surfaceElevated: '#1B2438',
+    surfaceGlass: 'rgba(24,32,51,0.68)',
+    textPrimary: '#F5F7FF',
+    textSecondary: '#B4BED2',
+    textMuted: '#7F8AA3',
+    border: 'rgba(255,255,255,0.08)',
+    borderStrong: 'rgba(255,255,255,0.14)',
+    accent: '#6C8CFF',
+    accentSecondary: '#A78BFA',
+    cyan: '#45D7F5',
+    green: '#72E29A',
+    lime: '#B5EF70',
+    pink: '#FF79B8',
+    orange: '#FFAA55',
+    success: '#45D483',
+    warning: '#F6B94A',
+    danger: '#FF6B6B',
+    info: '#67A3FF',
+    onAccent: '#FFFFFF',
+  },
+} as const;
+
+export type ThemeColors = (typeof themeColors)[ResolvedTheme];
