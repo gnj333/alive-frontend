@@ -8,7 +8,6 @@ import { $authError, $isAuthSubmitting, loginRequested } from '../model';
 import { loginFormSchema, type LoginForm } from '../schema';
 import { useTheme } from '@/shared/theme/ThemeProvider';
 import { Button } from '@/shared/ui/Button';
-import { GlassCard } from '@/shared/ui/GlassCard';
 import { Screen } from '@/shared/ui/Screen';
 import { TextField } from '@/shared/ui/TextField';
 import { AuthHeader } from './AuthHeader';
@@ -25,7 +24,7 @@ export function LoginScreen() {
     <Screen scroll>
       <View className="mx-auto w-full max-w-md flex-1 justify-center py-6">
         <AuthHeader title="С возвращением" description="Войдите, чтобы снова быть рядом с близкими." />
-        <GlassCard>
+        <View className="py-4">
           <View className="gap-5">
             <Controller control={control} name="login" render={({ field, fieldState }) => (
               <TextField label="Логин" value={field.value} onBlur={field.onBlur} onChangeText={field.onChange} error={fieldState.error?.message} autoComplete="username" />
@@ -36,7 +35,7 @@ export function LoginScreen() {
             {authError ? <Text style={{ color: colors.danger }}>{authError}</Text> : null}
             <Button title="Войти" onPress={handleSubmit(submit)} loading={isSubmitting} />
           </View>
-        </GlassCard>
+        </View>
         <Text className="mt-7 text-center" style={{ color: colors.textSecondary }}>
           Нет аккаунта? <Link href="/register" style={{ color: colors.accent, fontWeight: '700' }}>Создать</Link>
         </Text>

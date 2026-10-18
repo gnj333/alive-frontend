@@ -1,6 +1,6 @@
 import { createEffect, createEvent, createStore, sample } from 'effector';
 
-import { logoutRequested } from '@/features/auth/model';
+import { logoutRequested, sessionExpired } from '@/features/auth/model';
 import { ApiError } from '@/shared/api/ApiError';
 import {
   acceptFriendRequest,
@@ -75,41 +75,41 @@ export const $searchResults = createStore<SocialUser[]>([])
     ? { ...user, relationship: { status: change.status, requestId: change.requestId } }
     : user))
   .on(blockUserFx.done, (users, { params }) => users.filter((user) => user.id !== params.userId))
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 export const $submittedSearchQuery = createStore('')
   .on(searchUsersFx, (_, query) => query)
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 export const $hasSearched = createStore(false)
   .on(searchUsersFx, () => true)
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 export const $incomingRequests = createStore<FriendRequest[]>([])
   .on(getIncomingRequestsFx.doneData, (_, result) => result.items)
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 export const $outgoingRequests = createStore<FriendRequest[]>([])
   .on(getOutgoingRequestsFx.doneData, (_, result) => result.items)
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 export const $friends = createStore<SocialUser[]>([])
   .on(getFriendsFx.doneData, (_, result) => result.items)
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 export const $blockedUsers = createStore<BlockedUser[]>([])
   .on(getBlockedUsersFx.doneData, (_, result) => result.items)
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 
 export const $searchError = createStore<string | null>(null)
   .on(searchUsersFx.failData, (_, error) => errorMessage(error))
-  .reset([searchUsersFx, searchUsersFx.done, logoutRequested]);
+  .reset([searchUsersFx, searchUsersFx.done, logoutRequested, sessionExpired]);
 export const $incomingError = createStore<string | null>(null)
   .on(getIncomingRequestsFx.failData, (_, error) => errorMessage(error))
-  .reset([getIncomingRequestsFx, getIncomingRequestsFx.done, logoutRequested]);
+  .reset([getIncomingRequestsFx, getIncomingRequestsFx.done, logoutRequested, sessionExpired]);
 export const $outgoingError = createStore<string | null>(null)
   .on(getOutgoingRequestsFx.failData, (_, error) => errorMessage(error))
-  .reset([getOutgoingRequestsFx, getOutgoingRequestsFx.done, logoutRequested]);
+  .reset([getOutgoingRequestsFx, getOutgoingRequestsFx.done, logoutRequested, sessionExpired]);
 export const $friendsError = createStore<string | null>(null)
   .on(getFriendsFx.failData, (_, error) => errorMessage(error))
-  .reset([getFriendsFx, getFriendsFx.done, logoutRequested]);
+  .reset([getFriendsFx, getFriendsFx.done, logoutRequested, sessionExpired]);
 export const $blockedUsersError = createStore<string | null>(null)
   .on(getBlockedUsersFx.failData, (_, error) => errorMessage(error))
-  .reset([getBlockedUsersFx, getBlockedUsersFx.done, logoutRequested]);
+  .reset([getBlockedUsersFx, getBlockedUsersFx.done, logoutRequested, sessionExpired]);
 export const $socialActionError = createStore<string | null>(null)
   .on([
     sendFriendRequestFx.failData,
@@ -134,10 +134,11 @@ export const $socialActionError = createStore<string | null>(null)
     outgoingOpened,
     friendsOpened,
     logoutRequested,
+    sessionExpired,
   ]);
 export const $lastBlockedUserId = createStore<string | null>(null)
   .on(blockUserFx.done, (_, { params }) => params.userId)
-  .reset([blockUserRequested, blockedNavigationHandled, logoutRequested]);
+  .reset([blockUserRequested, blockedNavigationHandled, logoutRequested, sessionExpired]);
 
 export const $pendingActions = createStore<string[]>([])
   .on(sendFriendRequestFx, (keys, { userId }) => [...keys, pendingActionKey.send(userId)])
@@ -154,7 +155,7 @@ export const $pendingActions = createStore<string[]>([])
   .on(removeFriendFx.finally, (keys, { params }) => keys.filter((key) => key !== pendingActionKey.remove(params.userId)))
   .on(blockUserFx.finally, (keys, { params }) => keys.filter((key) => key !== pendingActionKey.block(params.userId)))
   .on(unblockUserFx.finally, (keys, { params }) => keys.filter((key) => key !== pendingActionKey.unblock(params.userId)))
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 
 export const $isSearchLoading = searchUsersFx.pending;
 export const $isIncomingLoading = getIncomingRequestsFx.pending;

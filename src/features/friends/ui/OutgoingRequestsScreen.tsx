@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useRouter } from 'expo-router';
+import { useCallback } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { useUnit } from 'effector-react';
 
@@ -19,7 +19,7 @@ export function OutgoingRequestsScreen() {
   ]);
   const router = useRouter();
   const { colors } = useTheme();
-  useEffect(() => { load(); }, [load]);
+  useFocusEffect(useCallback(() => { load(); }, [load]));
 
   return (
     <Screen scroll>

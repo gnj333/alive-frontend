@@ -10,7 +10,7 @@ export const authRestoreRequested = createEvent();
 export const loginRequested = createEvent<LoginForm>();
 export const registerRequested = createEvent<RegisterForm>();
 export const logoutRequested = createEvent();
-const sessionExpired = createEvent();
+export const sessionExpired = createEvent();
 
 const restoreSessionFx = createEffect(restoreSession);
 const loginFx = createEffect(login);
@@ -21,7 +21,7 @@ const reloadCurrentUserFx = createEffect(getMe);
 export const $currentUser = createStore<AuthUser | null>(null)
   .on([loginFx.doneData, registerFx.doneData, reloadCurrentUserFx.doneData], (_, user) => user)
   .on(restoreSessionFx.doneData, (_, user) => user)
-  .reset([logoutFx.finally, sessionExpired]);
+  .reset([logoutRequested, sessionExpired]);
 
 export const $isAuthenticated = $currentUser.map(Boolean);
 export const $isSessionRestored = createStore(false)
@@ -37,8 +37,8 @@ export const $authError = createStore<string | null>(null)
   .reset([loginRequested, registerRequested]);
 
 sample({ clock: authRestoreRequested, filter: restoreSessionFx.pending.map((pending) => !pending), target: restoreSessionFx });
-sample({ clock: loginRequested, target: loginFx });
-sample({ clock: registerRequested, target: registerFx });
-sample({ clock: logoutRequested, target: logoutFx });
+sample({ clock: loginRequested, source: $isAuthSubmitting, filter: (pending) => !pending, fn: (_, input) => input, target: loginFx });
+sample({ clock: registerRequested, source: $isAuthSubmitting, filter: (pending) => !pending, fn: (_, input) => input, target: registerFx });
+sample({ clock: logoutRequested, filter: logoutFx.pending.map((pending) => !pending), target: logoutFx });
 
 setSessionExpiredHandler(sessionExpired);

@@ -11,8 +11,10 @@ import {
   socialActionErrorCleared,
 } from '@/features/friends/model';
 import { RelationshipActions } from '@/features/friends/ui/RelationshipActions';
+import { HeartbeatCard } from '@/features/heartbeat/ui/HeartbeatCard';
 import { SocialScreenHeader } from '@/features/friends/ui/SocialScreenHeader';
 import { useTheme } from '@/shared/theme/ThemeProvider';
+import { Button } from '@/shared/ui/Button';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LoadingState } from '@/shared/ui/LoadingState';
 import { Screen } from '@/shared/ui/Screen';
@@ -44,6 +46,8 @@ export function UserProfileScreen({ userId }: UserProfileScreenProps) {
           {profile && !isLoading ? (
             <View className="gap-5">
               <ProfileDetails profile={profile} />
+              <HeartbeatCard userId={profile.id} />
+              <Button title="Посмотреть активность" variant="secondary" onPress={() => router.push(`/user/${profile.id}/activity`)} />
               {actionError ? <Text className="text-center" style={{ color: colors.danger }}>{actionError}</Text> : null}
               <RelationshipActions userId={profile.id} relationship={profile.relationship} showBlock />
             </View>

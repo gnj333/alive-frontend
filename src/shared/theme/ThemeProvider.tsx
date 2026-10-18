@@ -4,6 +4,7 @@ import { useColorScheme } from 'react-native';
 import { getSecureValue, setSecureValue } from '@/shared/storage/secureStorage';
 import {
   themeColors,
+  themeShadows,
   type ResolvedTheme,
   type ThemeColors,
   type ThemePreference,
@@ -15,6 +16,7 @@ type ThemeContextValue = {
   preference: ThemePreference;
   resolvedTheme: ResolvedTheme;
   colors: ThemeColors;
+  shadows: (typeof themeShadows)[ResolvedTheme];
   setPreference: (preference: ThemePreference) => void;
 };
 
@@ -46,6 +48,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
         preference,
         resolvedTheme,
         colors: themeColors[resolvedTheme],
+        shadows: themeShadows[resolvedTheme],
         setPreference,
       }}
     >

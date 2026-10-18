@@ -12,6 +12,10 @@ export function setSessionExpiredHandler(handler: () => void): void {
   sessionExpiredHandler = handler;
 }
 
+export async function waitForPendingRefresh(): Promise<void> {
+  if (refreshPromise) await refreshPromise;
+}
+
 async function refreshAccessToken(): Promise<boolean> {
   const refreshToken = await getRefreshToken();
   if (!refreshToken) {
@@ -21,6 +25,8 @@ async function refreshAccessToken(): Promise<boolean> {
   const { data, error } = await publicClient.POST('/auth/refresh', {
     body: { refreshToken },
   });
+  // A logout or another account's login may have happened while refresh was in flight.
+  if (await getRefreshToken() !== refreshToken) return false;
   if (error || !data) {
     await clearTokens();
     sessionExpiredHandler?.();
@@ -31,7 +37,7 @@ async function refreshAccessToken(): Promise<boolean> {
   return true;
 }
 
-async function authenticatedFetch(input: Request): Promise<Response> {
+export async function authenticatedFetch(input: Request): Promise<Response> {
   const headers = new Headers(input.headers);
   const accessToken = getAccessToken();
   if (accessToken) {

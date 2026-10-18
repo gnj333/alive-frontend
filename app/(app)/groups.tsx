@@ -1,11 +1,5 @@
-import { PlaceholderScreen } from '@/shared/ui/PlaceholderScreen';
+import { GroupsScreen } from '@/features/groups/ui/GroupsScreen';
 
 export default function GroupsRoute() {
-  return (
-    <PlaceholderScreen
-      eyebrow="Приватность"
-      title="Группы"
-      description="Здесь появятся Семья, Друзья и пользовательские группы."
-    />
-  );
+  return <GroupsScreen />;
 }

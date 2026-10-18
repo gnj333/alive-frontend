@@ -1,11 +1,5 @@
-import { PlaceholderScreen } from '@/shared/ui/PlaceholderScreen';
+import { StatusEditorScreen } from '@/features/statuses/ui/StatusEditorScreen';
 
 export default function CreateStatusRoute() {
-  return (
-    <PlaceholderScreen
-      eyebrow="Новый статус"
-      title="Как вы?"
-      description="Создание статуса будет подключено в соответствующем этапе MVP."
-    />
-  );
+  return <StatusEditorScreen />;
 }

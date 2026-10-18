@@ -1,11 +1,5 @@
-import { PlaceholderScreen } from '@/shared/ui/PlaceholderScreen';
+import { ActivityScreen } from '@/features/activity/ui/ActivityScreen';
 
 export default function ActivityRoute() {
-  return (
-    <PlaceholderScreen
-      eyebrow="Digital Heartbeat"
-      title="Активность"
-      description="Здесь будут последние сигналы активности, доступные близким."
-    />
-  );
+  return <ActivityScreen />;
 }

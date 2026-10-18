@@ -5,5 +5,5 @@ const mobileEnvSchema = z.object({
 });
 
 export const env = mobileEnvSchema.parse({
-  EXPO_PUBLIC_API_URL: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3000',
+  EXPO_PUBLIC_API_URL: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:3200',
 });

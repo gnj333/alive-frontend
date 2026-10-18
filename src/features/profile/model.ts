@@ -1,6 +1,6 @@
 import { createEffect, createEvent, createStore, sample } from 'effector';
 
-import { logoutRequested } from '@/features/auth/model';
+import { logoutRequested, sessionExpired } from '@/features/auth/model';
 import { relationshipChanged } from '@/features/friends/model';
 import { ApiError } from '@/shared/api/ApiError';
 import {
@@ -28,22 +28,22 @@ const errorMessage = (error: Error) =>
 
 export const $myProfile = createStore<MyProfile | null>(null)
   .on([getMyProfileFx.doneData, updateMyProfileFx.doneData, uploadMyAvatarFx.doneData], (_, profile) => profile)
-  .reset(logoutRequested);
+  .reset([logoutRequested, sessionExpired]);
 export const $viewedProfile = createStore<ViewedUserProfile | null>(null)
   .on(getUserProfileFx.doneData, (_, profile) => profile)
-  .reset([userProfileOpened, logoutRequested]);
+  .reset([userProfileOpened, logoutRequested, sessionExpired]);
 export const $profileError = createStore<string | null>(null)
   .on(getMyProfileFx.failData, (_, error) => errorMessage(error))
-  .reset([myProfileOpened, getMyProfileFx.done]);
+  .reset([myProfileOpened, getMyProfileFx.done, logoutRequested, sessionExpired]);
 export const $viewedProfileError = createStore<string | null>(null)
   .on(getUserProfileFx.failData, (_, error) => errorMessage(error))
-  .reset([userProfileOpened, getUserProfileFx.done]);
+  .reset([userProfileOpened, getUserProfileFx.done, logoutRequested, sessionExpired]);
 export const $profileSubmitError = createStore<string | null>(null)
   .on([updateMyProfileFx.failData, uploadMyAvatarFx.failData], (_, error) => errorMessage(error))
-  .reset([profileUpdateRequested, avatarUploadRequested]);
+  .reset([profileUpdateRequested, avatarUploadRequested, logoutRequested, sessionExpired]);
 export const $profileSaved = createStore(false)
   .on(updateMyProfileFx.done, () => true)
-  .reset([myProfileOpened, profileUpdateRequested]);
+  .reset([myProfileOpened, profileUpdateRequested, logoutRequested, sessionExpired]);
 
 export const $isProfileLoading = getMyProfileFx.pending;
 export const $isViewedProfileLoading = getUserProfileFx.pending;

@@ -1,11 +1,5 @@
-import { PlaceholderScreen } from '@/shared/ui/PlaceholderScreen';
+import { MapScreen } from '@/features/location/ui/MapScreen';
 
 export default function MapRoute() {
-  return (
-    <PlaceholderScreen
-      eyebrow="Локация"
-      title="Карта"
-      description="Карта близких появится после настройки location sharing."
-    />
-  );
+  return <MapScreen />;
 }

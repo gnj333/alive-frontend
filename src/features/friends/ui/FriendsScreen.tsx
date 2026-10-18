@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useRouter } from 'expo-router';
+import { useCallback } from 'react';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { Text, View } from 'react-native';
 import { useUnit } from 'effector-react';
 
@@ -19,7 +19,6 @@ import {
 } from '../model';
 import { useTheme } from '@/shared/theme/ThemeProvider';
 import { Button } from '@/shared/ui/Button';
-import { Card } from '@/shared/ui/Card';
 import { EmptyState } from '@/shared/ui/EmptyState';
 import { ErrorState } from '@/shared/ui/ErrorState';
 import { LoadingState } from '@/shared/ui/LoadingState';
@@ -44,12 +43,12 @@ export function FriendsScreen() {
   ]);
   const router = useRouter();
   const { colors } = useTheme();
-  useEffect(() => { loadFriends(); loadBlocked(); }, [loadBlocked, loadFriends]);
+  useFocusEffect(useCallback(() => { loadFriends(); loadBlocked(); }, [loadBlocked, loadFriends]));
 
   return (
     <Screen scroll>
-      <View className="w-full max-w-3xl self-center gap-7">
-        <SocialScreenHeader title="Друзья" subtitle="Ваш центр общения: поиск людей, заявки и список друзей." fallback="/profile" />
+      <View className="w-full max-w-3xl self-center gap-8">
+        <SocialScreenHeader title="Друзья" subtitle="Те, с кем вы на связи" fallback="/profile" />
         <View className="gap-3">
           <Button title="Найти людей" onPress={() => router.push('/user-search')} />
           <View className="flex-row gap-3">
@@ -58,23 +57,23 @@ export function FriendsScreen() {
           </View>
         </View>
         {actionError ? <Text className="text-center" style={{ color: colors.danger }}>{actionError}</Text> : null}
-        <View className="gap-4">
-          <Text className="text-2xl font-black" style={{ color: colors.textPrimary }}>Мои друзья</Text>
+        <View className="gap-2">
+          <Text className="text-xl font-semibold" style={{ color: colors.textPrimary }}>Мои друзья · {friends.length}</Text>
           {friendsLoading ? <LoadingState message="Загружаем друзей..." /> : null}
           {friendsError && !friendsLoading ? <ErrorState message={friendsError} onRetry={loadFriends} /> : null}
-          {!friendsLoading && !friendsError && friends.length === 0 ? <EmptyState title="Пока без друзей" description="Найдите знакомых или проверьте входящие заявки." /> : null}
+          {!friendsLoading && !friendsError && friends.length === 0 ? <EmptyState title="Здесь скоро будут свои" description="Найдите знакомых или проверьте входящие заявки." /> : null}
           {!friendsLoading && !friendsError ? friends.map((friend) => (
             <SocialUserRow key={friend.id} user={friend} onOpen={() => router.push(`/user/${friend.id}`)}>
               <RelationshipActions userId={friend.id} relationship={friend.relationship} />
             </SocialUserRow>
           )) : null}
         </View>
-        <View className="gap-4 pb-5">
-          <Text className="text-2xl font-black" style={{ color: colors.textPrimary }}>Заблокированные</Text>
+        <View className="gap-2 pb-5">
+          <Text className="text-xl font-semibold" style={{ color: colors.textPrimary }}>Заблокированные</Text>
           {blockedLoading ? <LoadingState message="Загружаем блокировки..." /> : null}
           {blockedError && !blockedLoading ? <ErrorState message={blockedError} onRetry={loadBlocked} /> : null}
           {!blockedLoading && !blockedError && blocked.length === 0 ? (
-            <Card><Text className="text-center" style={{ color: colors.textSecondary }}>Список блокировок пуст.</Text></Card>
+            <Text className="py-3" style={{ color: colors.textSecondary }}>Здесь никого нет.</Text>
           ) : null}
           {!blockedLoading && !blockedError ? blocked.map((entry) => (
             <SocialUserRow key={entry.id} user={entry.user}>

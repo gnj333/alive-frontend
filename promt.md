@@ -1,4 +1,4 @@
-ПУНКТ: 4
+ПУНКТ: 24
 
 Выполни пункт №ПУНКТ из `pulse_mvp_implementation_plan.md`.
 

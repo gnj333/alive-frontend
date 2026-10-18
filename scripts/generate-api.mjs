@@ -3,7 +3,7 @@ import { dirname, resolve } from 'node:path';
 
 import openapiTS, { astToString } from 'openapi-typescript';
 
-const openapiUrl = process.env.OPENAPI_URL ?? 'http://localhost:3000/openapi.json';
+const openapiUrl = process.env.OPENAPI_URL ?? 'http://localhost:3200/openapi.json';
 const outputPath = resolve('src/shared/api/generated/schema.ts');
 const schema = await openapiTS(new URL(openapiUrl));
 const output = `${astToString(schema)}\n`;

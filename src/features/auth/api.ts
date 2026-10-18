@@ -1,5 +1,5 @@
 import { toApiError } from '@/shared/api/ApiError';
-import { apiClient } from '@/shared/api/client';
+import { apiClient, waitForPendingRefresh } from '@/shared/api/client';
 import { clearTokens, getRefreshToken, saveTokens } from '@/shared/api/session';
 import type { LoginForm, RegisterForm } from './schema';
 
@@ -45,14 +45,15 @@ export async function restoreSession() {
 }
 
 export async function logout(): Promise<void> {
+  await waitForPendingRefresh();
   const refreshToken = await getRefreshToken();
+  // Stop authenticated requests immediately; server revocation may take longer or fail offline.
+  await clearTokens();
   try {
     if (refreshToken) {
       await apiClient.POST('/auth/logout', { body: { refreshToken } });
     }
   } catch {
     // Local logout must still succeed when the API is temporarily unavailable.
-  } finally {
-    await clearTokens();
   }
 }

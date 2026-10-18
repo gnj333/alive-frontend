@@ -17,7 +17,7 @@ export async function getRefreshToken(): Promise<string | null> {
 
 export async function saveTokens(tokens: TokenPair): Promise<void> {
   accessToken = tokens.accessToken;
-  await setSecureValue(REFRESH_TOKEN_KEY, tokens.refreshToken);
+  await setSecureValue(REFRESH_TOKEN_KEY, tokens.refreshToken, true);
 }
 
 export async function clearTokens(): Promise<void> {

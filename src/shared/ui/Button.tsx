@@ -1,6 +1,7 @@
 import { ActivityIndicator, Pressable, Text } from 'react-native';
 
 import { useTheme } from '@/shared/theme/ThemeProvider';
+import { radius, typography } from '@/shared/theme/tokens';
 
 type ButtonProps = {
   title: string;
@@ -17,24 +18,27 @@ export function Button({
   loading = false,
   variant = 'primary',
 }: ButtonProps) {
-  const { colors } = useTheme();
+  const { colors, resolvedTheme, shadows } = useTheme();
   const backgroundColor =
-    variant === 'primary' ? colors.accent : variant === 'danger' ? colors.danger : colors.surfaceElevated;
-  const color = variant === 'secondary' ? colors.textPrimary : colors.onAccent;
+    variant === 'primary' ? colors.accent : variant === 'danger' ? colors.pinkSubtle : colors.surfaceSecondary;
+  const color = variant === 'primary' ? colors.accent : variant === 'danger' ? colors.danger : colors.textPrimary;
 
   return (
     <Pressable
       accessibilityRole="button"
-      className="min-h-12 items-center justify-center rounded-2xl border px-5 py-3 active:opacity-80"
+      accessibilityState={{ disabled: disabled || loading, busy: loading }}
+      className="min-h-13 items-center justify-center px-5 py-3"
       disabled={disabled || loading}
       onPress={onPress}
       style={({ pressed }) => ({
         backgroundColor,
-        borderColor: variant === 'secondary' ? colors.borderStrong : backgroundColor,
-        opacity: disabled || loading ? 0.5 : pressed ? 0.85 : 1,
+        borderRadius: radius.md,
+        transform: [{ translateY: pressed ? 2 : 0 }],
+        ...(variant === 'primary' && resolvedTheme === 'light' && !pressed ? shadows.floating : {}),
+        opacity: disabled || loading ? 0.5 : pressed ? 0.92 : 1,
       })}
     >
-      {loading ? <ActivityIndicator color={color} /> : <Text className="text-base font-bold" style={{ color }}>{title}</Text>}
+      {loading ? <ActivityIndicator color={color} /> : <Text style={{ color, ...typography.body, fontWeight: '600' }}>{title}</Text>}
     </Pressable>
   );
 }
